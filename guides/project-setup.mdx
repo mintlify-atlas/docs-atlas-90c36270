@@ -1,5 +1,5 @@
 ---
-title: "Set Up Your Android Project for Lottie"
+title: "Configure Your Android Project for Lottie Animation Support"
 sidebarTitle: "Project Setup"
 description: "Configure a new or existing Android project in Kotlin to host Lottie animations, covering namespace, SDK targets, and compile options."
 ---
@@ -33,6 +33,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+//            isShrinkResources = false // Just in AAB Release
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -80,6 +81,7 @@ The `release` build type is tuned for a production APK or AAB:
 release {
     isMinifyEnabled = true
     isShrinkResources = true
+//            isShrinkResources = false // Just in AAB Release
     proguardFiles(
         getDefaultProguardFile("proguard-android-optimize.txt"),
         "proguard-rules.pro"

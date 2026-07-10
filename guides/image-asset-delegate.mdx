@@ -1,7 +1,7 @@
 ---
 title: "Override Lottie Image Assets with ImageAssetDelegate"
 sidebarTitle: "Image Asset Delegate"
-description: "Replace images embedded in a Lottie JSON file with local Android drawables by implementing a custom ImageAssetDelegate in Kotlin."
+description: "Replace images embedded in a Lottie JSON file with local Android drawables at runtime by implementing a custom ImageAssetDelegate lambda callback."
 ---
 
 Some Lottie animations reference external bitmap images alongside their vector and shape data. When the Lottie renderer encounters one of these image references it calls through to an `ImageAssetDelegate` to obtain the actual `Bitmap` to draw. By supplying your own delegate you can intercept every image request and return any bitmap you choose — a local drawable, a user-uploaded photo, a dynamically generated image, or anything else that can be expressed as an Android `Bitmap`.

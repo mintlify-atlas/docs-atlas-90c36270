@@ -1,7 +1,7 @@
 ---
-title: "Lottie Demo Project Structure and File Reference"
+title: "lottie-kt-test Android Project Structure Reference"
 sidebarTitle: "Project Structure"
-description: "Overview of the lottie-kt-test Android project's directory layout, key source files, asset files, and resource files."
+description: "Overview of the lottie-kt-test Android project directory layout, key source files, animation assets, drawable resources, and Gradle build script."
 ---
 
 The `lottie-kt-test` project follows the standard Android Gradle single-module layout. All application source code, resources, and assets live under `app/src/main/`, and the Gradle build script sits at `app/build.gradle.kts`. The project is intentionally minimal — one Activity, two Lottie JSON animations, one substituted drawable, and a single layout file — making it straightforward to trace the full data flow from JSON asset to rendered animation.
@@ -17,18 +17,45 @@ lottie-kt-test/
         └── main/
             ├── AndroidManifest.xml
             ├── assets/
-            │   ├── wh.json          # First Lottie animation
-            │   └── logo2.json       # Second Lottie animation
+            │   ├── wh.json                     # First Lottie animation
+            │   └── logo2.json                  # Second Lottie animation
             ├── java/
             │   └── com/srm/lottiee/
             │       └── MainActivity.kt
             └── res/
                 ├── drawable/
-                │   └── logo.webp    # Substituted via ImageAssetDelegate
+                │   ├── ic_launcher_background.xml
+                │   ├── ic_launcher_foreground.xml
+                │   └── logo.webp               # Substituted via ImageAssetDelegate
                 ├── layout/
                 │   └── activity_main.xml
-                └── mipmap-*/
-                    └── ic_launcher* # App icons
+                ├── mipmap-anydpi-v26/
+                │   ├── ic_launcher.xml
+                │   └── ic_launcher_round.xml
+                ├── mipmap-hdpi/
+                │   ├── ic_launcher.webp
+                │   └── ic_launcher_round.webp
+                ├── mipmap-mdpi/
+                │   ├── ic_launcher.webp
+                │   └── ic_launcher_round.webp
+                ├── mipmap-xhdpi/
+                │   ├── ic_launcher.webp
+                │   └── ic_launcher_round.webp
+                ├── mipmap-xxhdpi/
+                │   ├── ic_launcher.webp
+                │   └── ic_launcher_round.webp
+                ├── mipmap-xxxhdpi/
+                │   ├── ic_launcher.webp
+                │   └── ic_launcher_round.webp
+                ├── values/
+                │   ├── colors.xml
+                │   ├── strings.xml
+                │   └── themes.xml
+                ├── values-night/
+                │   └── themes.xml
+                └── xml/
+                    ├── backup_rules.xml
+                    └── data_extraction_rules.xml
 ```
 
 ## Key Files
@@ -37,7 +64,7 @@ lottie-kt-test/
   The sole Activity in the application, located at `app/src/main/java/com/srm/lottiee/MainActivity.kt`. It is responsible for:
 
   - Inflating `activity_main.xml` and retrieving the `LottieAnimationView` (`lottieView`) and `Button` (`btnChange`) by their view IDs.
-  - Loading the initial animation (`wh.json`) with `setAnimation()`, setting playback speed to `2.0f`, and calling `playAnimation()`.
+  - Loading the initial animation (`wh.json`) with `setAnimation()`, calling `playAnimation()`, then setting playback speed to `2.0f`.
   - Registering an `ImageAssetDelegate` that returns `R.drawable.logo` (a `logo.webp` bitmap) for every image asset request made by the Lottie renderer.
   - Toggling between `"wh.json"` and `"logo2.json"` on each button click, resetting `frame` to `0`, and calling `playAnimation()` to restart cleanly.
 </ParamField>

@@ -1,54 +1,7 @@
 ---
-<<<<<<< HEAD
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
----
-
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
-
-<Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
-
-    ```bash
-    npm install your-package
-    ```
-  </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
-
-    ```bash
-    your-cli init
-    ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
-
-    ```bash
-    your-cli start
-    ```
-  </Step>
-</Steps>
-
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
-
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-=======
-title: "Get Started with Lottie Android in Kotlin"
+title: "Quickstart: Run Lottie Animations on Android with Kotlin"
 sidebarTitle: "Quickstart"
-description: "Clone the lottie-kt-test repo, open it in Android Studio, and run a live Lottie animation on Android in under five minutes."
+description: "Clone the lottie-kt-test repository, open it in Android Studio, and run a live Lottie animation on a device or emulator in under five minutes."
 ---
 
 In this quickstart you will clone the `lottie-kt-test` repository, open it in Android Studio, and deploy it to a device or emulator — all in under five minutes. Once the app is running you will see a looping Lottie animation fill the screen, and a single tap of the **Change** button will swap it for a second animation, giving you a hands-on feel for how runtime animation switching works with the Airbnb Lottie Android library.
@@ -94,7 +47,7 @@ In this quickstart you will clone the `lottie-kt-test` repository, open it in An
 
 The heart of the demo lives in `MainActivity.kt`. After binding the views, the code loads the first animation, sets its playback speed, attaches an `ImageAssetDelegate`, and wires the button to perform the toggle:
 
-```kotlin
+```kotlin MainActivity.kt
 btnChange = findViewById<Button>(R.id.btnChange)
 lottieView = findViewById<LottieAnimationView>(R.id.lottieView)
 var anim = "wh.json"
@@ -119,7 +72,6 @@ btnChange.setOnClickListener { viewModelStore ->
     lottieView.setAnimation(anim)
     lottieView.frame = 0
     lottieView.playAnimation()
-
 }
 ```
 
@@ -133,7 +85,7 @@ Key points to note:
 
 The `LottieAnimationView` is declared in `activity_main.xml` inside a `LinearLayout`. The Lottie-specific XML attributes configure looping and auto-play entirely at the layout level:
 
-```xml
+```xml activity_main.xml
 <com.airbnb.lottie.LottieAnimationView
     android:id="@+id/lottieView"
     android:layout_width="match_parent"
@@ -149,5 +101,4 @@ The `LottieAnimationView` is declared in `activity_main.xml` inside a `LinearLay
 
 <Tip>
   Ready to integrate Lottie into your own project from scratch? Head over to the **Implementation Guide** for a step-by-step walkthrough — from adding the Gradle dependency and structuring your `assets` folder, all the way through to advanced `ImageAssetDelegate` patterns.
->>>>>>> a7fd4be (docs: generate documentation for lottie-kt-test)
 </Tip>
