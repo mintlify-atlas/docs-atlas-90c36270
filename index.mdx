@@ -1,4 +1,5 @@
 ---
+<<<<<<< HEAD
 title: "Introduction"
 description: "Welcome to your project"
 ---
@@ -18,3 +19,45 @@ Write a short description of your product here. What it does, who it's for, and 
 <Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
   Set your site name, branding, and navigation in the `docs.json` file.
 </Card>
+=======
+title: "Lottie Android Kotlin Demo"
+sidebarTitle: "Home"
+description: "A practical Android demo showing how to integrate the Airbnb Lottie library in Kotlin to render and switch between JSON-based animations."
+---
+
+This demo app shows you how to bring Lottie animations to life on Android using Kotlin. It covers adding the Lottie dependency, loading animation files from the `assets` folder, controlling playback programmatically, and switching between animations at runtime — all wired together in a single `MainActivity`.
+
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Learn what this project demonstrates and how Lottie fits into Android development.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Clone the repo, open it in Android Studio, and run your first Lottie animation in minutes.
+  </Card>
+  <Card title="Implementation Guide" icon="code" href="/guides/project-setup">
+    Step-by-step walkthroughs covering project setup, adding the dependency, and controlling animations.
+  </Card>
+  <Card title="API Reference" icon="book" href="/reference/lottie-animation-view">
+    Explore the LottieAnimationView API, XML attributes, and build configuration used in this project.
+  </Card>
+</CardGroup>
+
+## How it works
+
+The app renders a Lottie animation (`wh.json`) on launch and lets you tap a button to toggle between two animations (`wh.json` and `logo2.json`). Both JSON files live in `app/src/main/assets/` and are loaded at runtime.
+
+<Steps>
+  <Step title="Add the Lottie dependency">
+    Declare `com.airbnb.android:lottie:6.7.1` in your `build.gradle.kts` dependencies block.
+  </Step>
+  <Step title="Place animation files in assets">
+    Copy your Lottie JSON files into `app/src/main/assets/`. The library loads them by filename.
+  </Step>
+  <Step title="Add LottieAnimationView to your layout">
+    Drop a `<com.airbnb.lottie.LottieAnimationView>` into your XML layout and set attributes like `lottie_autoPlay` and `lottie_loop`.
+  </Step>
+  <Step title="Control playback in Kotlin">
+    Call `setAnimation()`, `playAnimation()`, and adjust `speed` or `frame` from your Activity or Fragment.
+  </Step>
+</Steps>
+>>>>>>> a7fd4be (docs: generate documentation for lottie-kt-test)

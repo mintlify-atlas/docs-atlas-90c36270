@@ -1,0 +1,126 @@
+---
+title: "LottieAnimationView API Reference for Android"
+sidebarTitle: "LottieAnimationView"
+description: "Complete reference for LottieAnimationView Kotlin methods and XML attributes used in this demo, including setAnimation, playAnimation, speed, frame, and ImageAssetDelegate."
+---
+
+`LottieAnimationView` is the main Lottie rendering widget from the Airbnb Lottie Android library (version **6.7.1**). It extends `ImageView` and handles JSON animation parsing, frame scheduling, and optional image-asset interception. This page covers every property, method, and XML attribute that this demo uses, drawn directly from `MainActivity.kt` and `activity_main.xml`.
+
+## Kotlin API
+
+The following methods and properties are called on the `LottieAnimationView` instance (`lottieView`) inside `MainActivity.onCreate()`.
+
+<ParamField path="setAnimation" type="fun setAnimation(assetName: String)">
+  Loads a Lottie JSON animation file from the app's `assets/` folder. The file is parsed asynchronously and cached. Call this before `playAnimation()`.
+
+  ```kotlin
+  lottieView.setAnimation("wh.json")
+  ```
+
+  The demo switches between `"wh.json"` and `"logo2.json"` each time the **Change** button is pressed.
+</ParamField>
+
+<ParamField path="playAnimation" type="fun playAnimation()">
+  Starts or restarts the animation from the current frame position. If the animation is already playing it restarts from whatever frame is currently set.
+
+  ```kotlin
+  lottieView.playAnimation()
+  ```
+
+  This is called once during initial setup and again inside the button's `OnClickListener` after the animation file and frame are updated.
+</ParamField>
+
+<ParamField path="speed" type="var speed: Float">
+  Controls the playback speed multiplier. A value of `1.0f` is normal speed; values above `1.0f` are faster, and negative values play the animation in reverse.
+
+  **Value used in this project:** `2.0f` (double speed).
+
+  ```kotlin
+  lottieView.speed = 2.0f
+  ```
+</ParamField>
+
+<ParamField path="frame" type="var frame: Int">
+  Gets or sets the current frame position of the animation. Setting this to `0` resets playback to the very first frame, ensuring a clean restart when switching animations.
+
+  ```kotlin
+  lottieView.frame = 0
+  lottieView.playAnimation()
+  ```
+
+  In the demo this is set to `0` immediately before `playAnimation()` is called inside the button click listener.
+</ParamField>
+
+<ParamField path="setImageAssetDelegate" type="fun setImageAssetDelegate(delegate: ImageAssetDelegate)">
+  Registers a callback that is invoked whenever the Lottie renderer needs to load an image asset referenced inside the JSON file. Return a `Bitmap` from the callback to substitute your own drawable. Return `null` to fall back to default behaviour.
+
+  See the [ImageAssetDelegate](#imageassetdelegate) section below for the exact code used in this demo.
+</ParamField>
+
+## XML Attributes
+
+The following attributes are set directly on the `<com.airbnb.lottie.LottieAnimationView>` element in `activity_main.xml`. They configure the view declaratively without any Kotlin code.
+
+<ParamField path="app:lottie_autoPlay" type="Boolean">
+  When `true`, the animation begins playing as soon as the view is attached to the window. This is equivalent to calling `playAnimation()` in `onCreate()`.
+
+  **Value used:** `true`
+
+  ```xml
+  app:lottie_autoPlay="true"
+  ```
+</ParamField>
+
+<ParamField path="app:lottie_loop" type="Boolean">
+  When `true`, the animation repeats indefinitely after it reaches the last frame (or first frame in reverse mode). When `false`, the animation stops after one full cycle.
+
+  **Value used:** `true`
+
+  ```xml
+  app:lottie_loop="true"
+  ```
+</ParamField>
+
+<ParamField path="app:lottie_repeatMode" type="String — &quot;restart&quot; | &quot;reverse&quot;">
+  Controls the direction of each repeat cycle.
+
+  | Value | Behaviour |
+  |---|---|
+  | `restart` | Jumps back to frame 0 and plays forward again |
+  | `reverse` | Plays backward from the last frame to the first frame |
+
+  **Value used:** `restart`
+
+  ```xml
+  app:lottie_repeatMode="restart"
+  ```
+</ParamField>
+
+## ImageAssetDelegate
+
+When a Lottie JSON file references external image assets, the `ImageAssetDelegate` interface lets you intercept each image load and return a custom `Bitmap`. In this demo the delegate always returns the `logo.webp` drawable regardless of which image the JSON requests.
+
+The delegate is set as a SAM (Single Abstract Method) lambda directly in `MainActivity.kt`:
+
+```kotlin
+lottieView.setImageAssetDelegate { image ->
+    val drawableId: Int = R.drawable.logo
+
+    BitmapFactory.decodeResource(
+        resources,
+        drawableId
+    )
+}
+```
+
+**Lambda parameter — `image`**
+
+The `image` parameter is an `LottieImageAsset` object that describes the asset the renderer is asking for (its id, width, height, file name, and directory path as declared in the JSON). In this demo the parameter is received but not inspected — every request is answered with `R.drawable.logo`.
+
+**Return value**
+
+A `Bitmap` instance. The Lottie renderer uses this bitmap in place of the image asset declared in the JSON. Returning `null` falls back to the default file-based loading behaviour.
+
+<Note>
+  This page covers only the subset of the API used in this demo. For the complete `LottieAnimationView` API surface — including `cancelAnimation()`, `pauseAnimation()`, `addAnimatorListener()`, composition listeners, and dynamic property callbacks — see the official [Airbnb Lottie Android documentation](https://airbnb.io/lottie/#/android).
+</Note>

@@ -1,5 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
+<<<<<<< HEAD
   "theme": "mint",
   "name": "Mintlify Starter Kit",
   "colors": {
@@ -70,3 +71,53 @@
     }
   }
 }
+=======
+  "name": "Lottie Android Kotlin Demo",
+  "theme": "palm",
+  "colors": {
+    "primary": "#00C9A7",
+    "light": "#E0FFF8",
+    "dark": "#007A65"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/tutosrive/lottie-kt-test"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/tutosrive/lottie-kt-test"
+    }
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "introduction",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Implementation Guide",
+        "pages": [
+          "guides/project-setup",
+          "guides/adding-lottie",
+          "guides/loading-animations",
+          "guides/switching-animations",
+          "guides/image-asset-delegate"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "reference/lottie-animation-view",
+          "reference/build-config",
+          "reference/project-structure"
+        ]
+      }
+    ]
+  }
+}
+>>>>>>> a7fd4be (docs: generate documentation for lottie-kt-test)

@@ -1,0 +1,57 @@
+{
+  "projectType": "frontend",
+  "projectName": "Lottie Android Kotlin Demo",
+  "projectDescription": "A minimal Android demo app built with Kotlin that demonstrates how to integrate and render Lottie animations using the Airbnb Lottie Android library.",
+  "theme": "palm",
+  "primaryColor": "#00C9A7",
+  "lightColor": "#E0FFF8",
+  "darkColor": "#007A65",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "introduction",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Implementation Guide",
+        "pages": [
+          "guides/project-setup",
+          "guides/adding-lottie",
+          "guides/loading-animations",
+          "guides/switching-animations",
+          "guides/image-asset-delegate"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "reference/lottie-animation-view",
+          "reference/build-config",
+          "reference/project-structure"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Renders Lottie JSON animations on Android using LottieAnimationView",
+    "Supports switching between multiple animations at runtime",
+    "Configures animation speed, looping, and auto-play via XML attributes",
+    "Custom image asset delegation for replacing embedded Lottie images with local drawables",
+    "Edge-to-edge UI with WindowInsetsCompat support",
+    "Kotlin-first implementation targeting Android API 24+"
+  ],
+  "publicApiSurface": [
+    "LottieAnimationView.setAnimation(assetName: String)",
+    "LottieAnimationView.playAnimation()",
+    "LottieAnimationView.speed: Float",
+    "LottieAnimationView.frame: Int",
+    "LottieAnimationView.setImageAssetDelegate(delegate: ImageAssetDelegate)",
+    "app:lottie_autoPlay XML attribute",
+    "app:lottie_loop XML attribute",
+    "app:lottie_repeatMode XML attribute",
+    "MainActivity.onCreate(savedInstanceState: Bundle?)"
+  ]
+}
